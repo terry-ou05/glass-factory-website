@@ -1,0 +1,13 @@
+{
+  "name": "glass-factory-website-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static B2B glass manufacturing website prototype.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./css/output.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./css/output.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

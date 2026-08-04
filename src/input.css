@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-warm-white font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-steel-800 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-steel-600 ring-offset-4 ring-offset-warm-white;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-7xl px-5 md:px-8;
+  }
+
+  .section-shell {
+    @apply py-16 md:py-24;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-architectural text-steel-600;
+  }
+
+  .section-title {
+    @apply mt-4 max-w-3xl text-3xl font-medium leading-tight tracking-tight text-ink md:text-5xl;
+  }
+
+  .section-copy {
+    @apply mt-5 max-w-2xl text-base leading-7 text-slate-600 md:text-lg;
+  }
+
+  .button-primary {
+    @apply inline-flex min-h-12 items-center justify-center bg-steel-900 px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-ink focus-visible:ring-offset-2;
+  }
+
+  .button-secondary {
+    @apply inline-flex min-h-12 items-center justify-center border border-slate-300 bg-transparent px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:border-steel-700 hover:bg-white focus-visible:ring-offset-2;
+  }
+
+  .button-light {
+    @apply inline-flex min-h-12 items-center justify-center bg-white px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-steel-50 focus-visible:ring-offset-steel-900;
+  }
+
+  .image-placeholder {
+    @apply relative flex h-full w-full items-end overflow-hidden border border-slate-200 bg-steel-100 p-5 text-left;
+    background-image:
+      linear-gradient(to right, rgba(73, 98, 107, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(73, 98, 107, 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .image-placeholder::before {
+    content: "";
+    @apply absolute inset-0 bg-gradient-to-t from-steel-200/70 via-transparent to-white/20;
+  }
+
+  .image-placeholder-label {
+    @apply relative z-10 max-w-xs text-xs font-semibold uppercase leading-5 tracking-widest text-steel-800;
+  }
+
+  .image-placeholder-ratio {
+    @apply mt-1 block font-normal normal-case tracking-normal text-steel-600;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-2 border-b border-steel-300 pb-1 text-sm font-semibold text-steel-800 transition-colors hover:border-steel-800 hover:text-ink;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-slate-600 transition-colors hover:text-ink;
+  }
+
+  .spec-row {
+    @apply grid gap-2 border-b border-slate-200 py-4 last:border-b-0 sm:grid-cols-[11rem_1fr] sm:gap-8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
